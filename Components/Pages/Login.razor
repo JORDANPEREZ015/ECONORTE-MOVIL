@@ -1,0 +1,32 @@
+﻿@page "/login"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<div class="form-container">
+    <h3>Iniciar sesión</h3>
+    <input @bind="email" class="input" placeholder="Correo electrónico" />
+    <input @bind="password" class="input" placeholder="Contraseña" type="password" />
+    <button class="btn" @onclick="LoginUser">Entrar</button>
+    <p class="message">@message</p>
+    <a href="/register" class="alt-link">¿No tienes cuenta? Crear una nueva</a>
+</div>
+
+@code {
+    private string email = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task LoginUser()
+    {
+        message = "";
+        try
+        {
+            await JS.InvokeVoidAsync("firebaseLogin", email, password);
+            Navigation.NavigateTo("/");
+        }
+        catch (JSException ex)
+        {
+            message = "Error: " + ex.Message;
+        }
+    }
+}

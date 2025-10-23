@@ -1,0 +1,32 @@
+﻿@page "/register"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<div class="form-container">
+    <h3>Crear cuenta nueva</h3>
+    <input @bind="email" class="input" placeholder="Correo electrónico" />
+    <input @bind="password" class="input" placeholder="Contraseña" type="password" />
+    <button class="btn" @onclick="RegisterUser">Registrarte</button>
+    <p class="message">@message</p>
+    <a href="/login" class="alt-link">¿Ya tienes una cuenta? Inicia sesión</a>
+</div>
+
+@code {
+    private string email = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task RegisterUser()
+    {
+        message = "";
+        try
+        {
+            await JS.InvokeVoidAsync("firebaseRegister", email, password);
+            message = "Registro exitoso ✅. Ahora puedes iniciar sesión.";
+        }
+        catch (JSException ex)
+        {
+            message = "Error: " + ex.Message;
+        }
+    }
+}

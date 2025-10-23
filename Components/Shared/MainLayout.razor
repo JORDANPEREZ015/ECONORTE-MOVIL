@@ -1,0 +1,108 @@
+﻿@inherits LayoutComponentBase
+
+<header class="navbar">
+    <h2 class="logo">ECONORTE</h2>
+    <nav class="nav-container">
+        <NavLink href="/" class="nav-btn" activeClass="active" Match="NavLinkMatch.All">Inicio</NavLink>
+        <NavLink href="/register" class="nav-btn" activeClass="active">Registro</NavLink>
+        <NavLink href="/nosotros" class="nav-btn" activeClass="active">Nosotros</NavLink>
+        <NavLink href="/contacto" class="nav-btn" activeClass="active">Contacto</NavLink>
+        <NavLink href="/login" class="nav-btn login-btn" activeClass="active">Login</NavLink>
+    </nav>
+</header>
+
+<main class="layout-content">
+    @Body
+</main>
+
+<style>
+    /* ======== NAVBAR ======== */
+    .navbar {
+        background: linear-gradient(90deg, #1877f2, #0056c9);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+
+    .logo {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-right: 10px;
+    }
+
+    .nav-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-btn {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid transparent;
+    }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+    .active {
+        background: #fff;
+        color: #1877f2 !important;
+        font-weight: 600;
+    }
+
+    .login-btn {
+        border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* ======== CONTENIDO ======== */
+    .layout-content {
+        min-height: calc(100vh - 60px);
+        background: #f0f2f5;
+        padding: 20px 16px;
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @@media (max-width: 600px) {
+        .navbar {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .nav-container {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            flex: 1 1 40%;
+            text-align: center;
+            padding: 10px;
+            margin: 3px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .login-btn {
+            flex: 1 1 90%;
+            background: #fff;
+            color: #1877f2 !important;
+            border: none;
+            font-weight: 600;
+        }
+    }
+</style>
